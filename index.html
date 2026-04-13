@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluación GABAS Chile</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-card">
+        <p class="eyebrow">Herramienta orientativa</p>
+        <h1>Evaluación de alimentación saludable basada en GABAS Chile</h1>
+        <p class="intro">
+          Esta herramienta entrega un puntaje orientativo de hábitos de
+          alimentación saludable basado en preguntas de auto-reporte inspiradas
+          en las Guías Alimentarias Basadas en Alimentos de Chile (GABAS).
+        </p>
+
+        <div class="progress-panel" aria-label="Avance del cuestionario">
+          <div class="progress-meta">
+            <span>Progreso del cuestionario</span>
+            <strong id="progress-text">0 de 10 respondidas</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-card">
+        <form id="questionnaire-form" novalidate>
+          <div id="questions-container" class="questions-grid"></div>
+
+          <div
+            id="validation-message"
+            class="notice notice-error hidden"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+          <div class="actions">
+            <button type="submit" class="button button-primary">
+              Calcular resultado
+            </button>
+            <button type="button" id="reset-button" class="button button-secondary">
+              Reiniciar cuestionario
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section
+        id="results-section"
+        class="results-card hidden"
+        aria-live="polite"
+      >
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Resultados</p>
+            <h2>Resumen de evaluación</h2>
+          </div>
+          <button type="button" id="print-button" class="button button-ghost">
+            Imprimir / guardar PDF
+          </button>
+        </div>
+
+        <div class="results-summary">
+          <article class="summary-box accent">
+            <span>Puntaje bruto</span>
+            <strong id="raw-score">0 / 40</strong>
+          </article>
+          <article class="summary-box">
+            <span>Puntaje porcentual</span>
+            <strong id="percentage-score">0%</strong>
+          </article>
+          <article class="summary-box">
+            <span>Categoría</span>
+            <strong id="result-category">Sin calcular</strong>
+          </article>
+        </div>
+
+        <div class="interpretation-box">
+          <h3>Interpretación general</h3>
+          <p id="result-explanation"></p>
+        </div>
+
+        <div class="recommendations-box">
+          <h3>Recomendaciones personalizadas</h3>
+          <div id="recommendations-list" class="recommendations-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
